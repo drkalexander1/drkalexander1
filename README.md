@@ -4,7 +4,7 @@ Researcher and data scientist working at the intersection of economics, data sci
 
 ### 🔭 Currently
 
-Running an ongoing weekly **LLM calibration & uncertainty evaluation program** — original evaluations of whether frontier models represent their own uncertainty, spanning probabilistic forecast calibration, interval calibration as question specificity decreases, and cross-level belief consistency. Scored with proper scoring rules (CRPS, log loss, pinball), ECE, and ground-truth-free self-consistency checks; power-analyzed rather than anecdotal (effect sizes, scenarios-needed-for-80%-power, multiple-comparison caveats). Across three rounds to date: frontier models stay overconfident on rare/underspecified cases, and self-reported confidence is largely uninformative.
+Running an ongoing weekly **LLM calibration & uncertainty evaluation program** — original evaluations of whether frontier models represent their own uncertainty, spanning probabilistic forecast calibration, interval calibration as question specificity decreases, and cross-level belief consistency. Scored with proper scoring rules (CRPS, log loss, pinball), ECE, and ground-truth-free self-consistency checks; power-analyzed rather than anecdotal (effect sizes, scenarios-needed-for-80%-power, multiple-comparison caveats). Across the program so far: frontier models stay overconfident on rare/underspecified cases, and self-reported confidence is largely uninformative. The anchoring arm closed at Round 10, and the finding it ended on wasn't the anchoring effect itself but a same-turn contradiction — models answer "greater" on turn one, then emit an interval lying entirely on the other side of the anchor. Whether clearer labels fix it turns out to be model-specific, token priming was ruled out with a matched control, and the Round 10 confirmation was predicted in a git-committed file before the runs and held on a new item set.
 
 ### 📊 The eval program
 
@@ -13,11 +13,13 @@ Each round reuses the previous round's design or data — newest first.
 
 | Round | Eval | Question | Builds on |
 |---|---|---|---|
-| **R6–R7** | [llm-anchoring-evals](https://github.com/drkalexander1/llm-anchoring-evals) | Does an irrelevant anchor shift a model's estimate *and* its stated interval? | R3 taxon substrate |
+| **R6–R10** | [llm-anchoring-evals](https://github.com/drkalexander1/llm-anchoring-evals) | Does an irrelevant anchor move a model's estimate and its own interval — and do the two turns agree with each other? | R3 taxon substrate |
 | **R5** | [eval-meta-consistency](https://github.com/drkalexander1/eval-meta-consistency) | In a fresh context, does a model know where its own uncertainty is highest? | R3 p10/p50/p90 CIs |
 | **R3** | [bird-taxonomy-evals](https://github.com/drkalexander1/bird-taxonomy-evals) | Are independent beliefs about genus/family/order mutually coherent? | R1 species domain |
 | **R2** | [florida-weather-evals](https://github.com/drkalexander1/florida-weather-evals) | Do intervals widen as questions get less specific? (*known* unknowns) | R1 design |
 | **R1** | [michigan-bird-evals](https://github.com/drkalexander1/michigan-bird-evals) | Probabilistic calibration against eBird ground truth (*unknown* unknowns) | — |
+
+**Round 10 was pre-registered** — the prediction sits in commit [`f09a6c2`](https://github.com/drkalexander1/llm-anchoring-evals/commit/f09a6c2ff8bb795e42995fd02a14bba711f11c67), committed before the confirmatory runs, and it held.
 
 **Side branch (R4)** — same harness, different question: model output quality and judge bias rather than uncertainty.
 [haiku-evals](https://github.com/drkalexander1/haiku-evals) (5-7-5 form + subject grounding via embedding similarity) →
