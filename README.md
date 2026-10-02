@@ -1,6 +1,6 @@
 # Hi, I'm Dan 🐱👋
 
-Researcher and data scientist working at the intersection of economics, data science, and AI evaluation. I bring an economist's causal-inference toolkit to questions about how AI systems behave and what we can reliably learn from large-scale data — dual graduate training in Economics (Iowa State) and Information/Data Science (Michigan).
+I test whether language models know how certain to be, and whether the values they state hold together — an economist's experimental toolkit (pre-registration, published human baselines, proper scoring) pointed at model behavior. Dual graduate training in Economics (Iowa State) and Information (Michigan).
 
 ### 🔭 Currently
 
